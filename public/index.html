@@ -3,71 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#65172f">
-  <meta name="description" content="Regalar con intención. La selección de fiestas de Oda Vinoteca, pensada para quien recibe.">
+  <meta name="theme-color" content="#f3eddf">
+  <meta name="description" content="Hojeá la revista de fiestas de Oda Vinoteca.">
   <title>Regalar con intención · Oda Vinoteca</title>
   <link rel="icon" href="assets/logo.webp">
   <link rel="stylesheet" href="style.css">
-  <script type="module" src="magazine.js"></script>
+  <script defer src="vendor/page-flip.js"></script>
+  <script defer src="reader.js"></script>
 </head>
 <body>
-  <a class="skip" href="#contenido">Ir al contenido</a>
-  <header class="masthead" id="inicio">
-    <a class="brand" href="#inicio"><img src="assets/logo.webp" width="69" height="56" alt="Oda Vinoteca"></a>
-    <nav aria-label="Navegación principal">
-      <a href="#indice">La selección</a>
-      <a href="#corporativos">Regalos corporativos</a>
-    </nav>
-    <a class="contact-link" href="https://wa.me/5493757439636">Contacto <span aria-hidden="true">↗</span></a>
+  <header class="masthead">
+    <img src="assets/logo.webp" width="62" height="50" alt="Oda Vinoteca">
+    <h1>Regalar con intención</h1>
+    <a href="revista-oda.pdf" download>Descargar PDF <span aria-hidden="true">↓</span></a>
   </header>
-  <main id="contenido">
-    <section class="hero" aria-labelledby="edition-title">
-      <div class="cover-copy">
-        <p class="kicker"><span></span> Edición de fiestas</p>
-        <h1 id="edition-title">Regalar con<br><em>intención.</em></h1>
-        <p>Una selección para agradecer, celebrar y elegir pensando en quien recibe.</p>
-        <a class="button" href="#indice">Explorar la revista <span aria-hidden="true">↓</span></a>
+  <main class="reader">
+    <div class="stage" aria-label="Revista de Oda Vinoteca" aria-describedby="reader-help">
+      <div id="book">
+        <div class="sheet"><img src="pages/01.webp" alt="Portada de la revista de Oda Vinoteca" width="1390" height="983" draggable="false"></div>
       </div>
-      <div class="cover-photo">
-        <img src="assets/cover.webp" alt="Un regalo envuelto en papel y atado con una cinta roja" fetchpriority="high">
-        <div class="cover-frame" aria-hidden="true"></div>
-        <img class="seal" src="assets/seal.webp" alt="" aria-hidden="true">
-      </div>
-    </section>
-    <section class="intro wrap" aria-labelledby="intro-title">
-      <p class="kicker" id="intro-title">Una carta de Oda</p>
-      <p class="intro-line">Regalar es una manera de agradecer, reconocer, celebrar y decirle a alguien cuánto lo valoramos.</p>
-      <p>Porque no se trata simplemente de regalar, sino de elegir pensando en quien lo recibe.</p>
-      <img class="motto" src="assets/motto.webp" alt="Mentores en el mundo del vino" loading="lazy" width="230" height="70">
-    </section>
-    <nav class="issue-index wrap" id="indice" aria-labelledby="index-title">
-      <h2 id="index-title">La selección</h2>
-      <ul>
-        <li><a href="#espumantes">Espumantes <span aria-hidden="true">↗</span></a></li>
-        <li><a href="#vinos">Vinos <span aria-hidden="true">↗</span></a></li>
-        <li><a href="#amaros">Amaros &amp; Destilados <span aria-hidden="true">↗</span></a></li>
-        <li><a href="#unicos">Únicos <span aria-hidden="true">↗</span></a></li>
-        <li><a href="#nuestra-manera">Nuestra manera de regalar <span aria-hidden="true">↗</span></a></li>
-        <li><a href="#corporativos">Regalos corporativos <span aria-hidden="true">↗</span></a></li>
-      </ul>
-    </nav>
-    <div id="selection" class="wrap"></div>
-    <noscript><p class="wrap">Activá JavaScript para ver la selección completa.</p></noscript>
-    <section class="corporate" id="corporativos" aria-labelledby="corporate-title">
-      <p class="kicker">Presentes a medida</p>
-      <h2 id="corporate-title">Regalos corporativos</h2>
-      <p>Armamos presentes personalizados, adaptados al presupuesto, las preferencias y las necesidades de cada empresa. Nuestro equipo te asesora para elegir el regalo indicado para tus colaboradores, clientes y socios comerciales.</p>
-      <p>Vos definís la intención, nosotros creamos el regalo.</p>
-      <a class="button" href="https://wa.me/5493757439636?text=Hola%20Oda%2C%20quisiera%20consultar%20por%20regalos%20corporativos.">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
-    </section>
-  </main>
-  <footer class="wrap">
-    <a href="#inicio"><img src="assets/logo.webp" width="80" height="65" alt="Oda Vinoteca, volver al inicio"></a>
-    <div>
-      <p>Imágenes con fines meramente ilustrativos.</p>
-      <p>Prohibida la venta a menores de 18 años.</p>
     </div>
-    <a href="#inicio">Volver arriba ↑</a>
-  </footer>
+    <nav class="controls" aria-label="Páginas de la revista" hidden>
+      <button id="previous" type="button" aria-label="Página anterior" disabled>←</button>
+      <output id="page-count" aria-live="polite" aria-atomic="true">1 / 36</output>
+      <button id="next" type="button" aria-label="Página siguiente">→</button>
+    </nav>
+    <p id="reader-help">Arrastrá hacia los lados para pasar las páginas.</p>
+    <noscript><p>Podés abrir la <a href="revista-oda.pdf">revista en PDF</a>.</p></noscript>
+  </main>
 </body>
 </html>
