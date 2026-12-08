@@ -121,7 +121,7 @@ flip.getPage(total - 1).setDensity('soft');
 
 function syncFullscreen() {
   const active = document.fullscreenElement === reader || reader.classList.contains('expanded');
-  fullscreen.textContent = active ? 'Salir de pantalla completa' : 'Pantalla completa';
+  fullscreen.querySelector('.fullscreen-label').textContent = active ? 'Salir de pantalla completa' : 'Pantalla completa';
   fullscreen.setAttribute('aria-pressed', String(active));
   document.body.classList.toggle('reader-expanded', active);
   requestAnimationFrame(() => flip.update());

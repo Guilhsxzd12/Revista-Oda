@@ -84,14 +84,26 @@ body {
 }
 
 .fullscreen {
-  margin-top: 12px;
-  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-bottom: 14px;
+  padding: 8px 16px;
   border: 1px solid var(--wine);
-  border-radius: 18px;
-  color: inherit;
-  background: transparent;
+  border-radius: 24px;
+  color: var(--paper);
+  background: var(--wine);
   font: inherit;
+  font-weight: 700;
   cursor: pointer;
+}
+.fullscreen[hidden] { display: none; }
+.fullscreen-icon {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  clip-path: polygon(0 0, 38% 0, 38% 35%, 62% 35%, 62% 0, 100% 0, 100% 38%, 66% 38%, 66% 62%, 100% 62%, 100% 100%, 62% 100%, 62% 65%, 38% 65%, 38% 100%, 0 100%, 0 62%, 34% 62%, 34% 38%, 0 38%);
 }
 .reader:is(:fullscreen, .expanded) {
   width: 100%;

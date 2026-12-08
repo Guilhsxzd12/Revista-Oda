@@ -18,6 +18,10 @@
     <a href="https://wa.me/5493757439636" aria-label="Enviar mensaje por WhatsApp">Enviar mensaje</a>
   </header>
   <main class="reader">
+    <button class="fullscreen" type="button" aria-pressed="false" hidden>
+      <span class="fullscreen-icon" aria-hidden="true"></span>
+      <span class="fullscreen-label">Pantalla completa</span>
+    </button>
     <div class="stage" aria-label="Revista de Oda Vinoteca" aria-describedby="reader-help">
       <div id="book">
         <div class="sheet"><img src="pages/01.webp" alt="Portada de la revista de Oda Vinoteca" width="1390" height="983" draggable="false"></div>
@@ -29,7 +33,6 @@
       <button id="next" type="button" aria-label="Página siguiente">→</button>
     </nav>
     <p id="reader-help">Arrastrá hacia los lados para pasar las páginas.</p>
-    <button class="fullscreen" type="button" aria-pressed="false" hidden>Pantalla completa</button>
     <noscript><p>Podés abrir la <a href="revista-oda.pdf">revista en PDF</a>.</p></noscript>
   </main>
 </body>
