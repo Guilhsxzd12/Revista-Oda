@@ -82,6 +82,6 @@ body {
 }
 @media (max-width: 470px) {
   .masthead { padding-inline: 12px; grid-template-columns: auto 1fr auto; }
-  .masthead img { width: 47px; height: 39px; }
+  .masthead img { width: 82px; height: auto; }
   .masthead a { font-size: .71rem; }
 }
