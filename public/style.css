@@ -77,9 +77,6 @@ body {
 .controls output { min-width: 95px; text-align: center; font-variant-numeric: tabular-nums; }
 #reader-help { margin: 12px 0 0; text-align: center; font-size: .85rem; }
 :focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
-@media (max-width: 771px) {
-  .stage { height: min(calc((100vw - 32px) * .707), 481px, max(160px, calc(100svh - 205px))); }
-}
 @media (max-width: 470px) {
   .masthead { padding-inline: 12px; grid-template-columns: auto 1fr auto; }
   .masthead img { width: 82px; height: auto; }

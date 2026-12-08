@@ -30,13 +30,13 @@ const flip = new St.PageFlip(book, {
   width: 842,
   height: 595,
   size: 'stretch',
-  minWidth: 370,
+  minWidth: 100,
   maxWidth: 680,
-  minHeight: 150,
+  minHeight: 70,
   maxHeight: 481,
   showCover: true,
   autoSize: false,
-  usePortrait: true,
+  usePortrait: false,
   useMouseEvents: false,
   showPageCorners: false,
   maxShadowOpacity: 0.45,
@@ -45,7 +45,7 @@ const flip = new St.PageFlip(book, {
 
 function updateControls() {
   const page = flip.getCurrentPageIndex() + 1;
-  const spread = flip.getOrientation() === 'landscape' && page > 1 && page < total;
+  const spread = page > 1 && page < total;
   count.textContent = (spread ? page + '–' + (page + 1) : page) + ' / ' + total;
   previous.disabled = page === 1;
   next.disabled = page === total;
@@ -68,7 +68,6 @@ flip.on('init', () => {
   controls.hidden = false;
 });
 flip.on('flip', updateControls);
-flip.on('changeOrientation', updateControls);
 flip.loadFromHTML(book.querySelectorAll('.sheet'));
 
 previous.addEventListener('click', () => turn('previous'));
