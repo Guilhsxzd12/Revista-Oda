@@ -6,6 +6,8 @@ const next = document.querySelector('#next');
 const count = document.querySelector('#page-count');
 const help = document.querySelector('#reader-help');
 const controls = document.querySelector('.controls');
+const reader = document.querySelector('.reader');
+const fullscreen = document.querySelector('.fullscreen');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const images = [book.querySelector('img')];
 const pendingImages = new Map();
@@ -30,13 +32,13 @@ const flip = new St.PageFlip(book, {
   width: 842,
   height: 595,
   size: 'stretch',
-  minWidth: 100,
+  minWidth: 370,
   maxWidth: 680,
   minHeight: 70,
   maxHeight: 481,
   showCover: true,
   autoSize: false,
-  usePortrait: false,
+  usePortrait: true,
   useMouseEvents: false,
   showPageCorners: false,
   maxShadowOpacity: 0.45,
@@ -45,7 +47,7 @@ const flip = new St.PageFlip(book, {
 
 function updateControls() {
   const page = flip.getCurrentPageIndex() + 1;
-  const spread = page > 1 && page < total;
+  const spread = flip.getOrientation() === 'landscape' && page > 1 && page < total;
   count.textContent = (spread ? page + '–' + (page + 1) : page) + ' / ' + total;
   previous.disabled = page === 1;
   next.disabled = page === total;
@@ -105,12 +107,44 @@ async function turn(direction) {
 flip.on('init', () => {
   refreshSpread();
   controls.hidden = false;
+  fullscreen.hidden = false;
 });
 flip.on('flip', refreshSpread);
+flip.on('changeOrientation', refreshSpread);
 flip.loadFromHTML(book.querySelectorAll('.sheet'));
 // PageFlip marks standalone covers as hard. Keep the layout with flexible paper.
+// Let narrow phones fit below the library's orientation breakpoint.
+book.style.minWidth = '0';
+flip.update();
 flip.getPage(0).setDensity('soft');
 flip.getPage(total - 1).setDensity('soft');
+
+function syncFullscreen() {
+  const active = document.fullscreenElement === reader || reader.classList.contains('expanded');
+  fullscreen.textContent = active ? 'Salir de pantalla completa' : 'Pantalla completa';
+  fullscreen.setAttribute('aria-pressed', String(active));
+  document.body.classList.toggle('reader-expanded', active);
+  requestAnimationFrame(() => flip.update());
+}
+
+fullscreen.addEventListener('click', async () => {
+  if (document.fullscreenElement === reader) {
+    await document.exitFullscreen();
+  } else if (reader.classList.contains('expanded')) {
+    reader.classList.remove('expanded');
+  } else {
+    try {
+      await reader.requestFullscreen();
+    } catch {
+      reader.classList.add('expanded');
+    }
+  }
+  syncFullscreen();
+});
+document.addEventListener('fullscreenchange', syncFullscreen);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && reader.classList.contains('expanded')) fullscreen.click();
+});
 
 previous.addEventListener('click', () => turn('previous'));
 next.addEventListener('click', () => turn('next'));

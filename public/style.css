@@ -82,3 +82,34 @@ body {
   .masthead img { width: 82px; height: auto; }
   .masthead a { font-size: .71rem; }
 }
+
+.fullscreen {
+  margin-top: 12px;
+  padding: 6px 14px;
+  border: 1px solid var(--wine);
+  border-radius: 18px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+.reader:is(:fullscreen, .expanded) {
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  overflow: auto;
+}
+.reader.expanded { position: fixed; inset: 0; z-index: 10; }
+body.reader-expanded { overflow: hidden; }
+@media (max-width: 771px) {
+  .reader { padding-inline: 16px; }
+  .reader .stage {
+    height: min(calc((100vw - 32px) * .707), 481px, max(120px, calc(100svh - 215px)));
+  }
+}
+@media (max-width: 739px) {
+  .reader:is(:fullscreen, .expanded) { padding-inline: 4px; }
+  .reader:is(:fullscreen, .expanded) .stage {
+    height: min(calc((100vw - 8px) * .707), 481px, max(120px, calc(100dvh - 150px)));
+  }
+}
