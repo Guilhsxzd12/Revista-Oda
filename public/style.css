@@ -37,7 +37,6 @@ body {
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  background: radial-gradient(ellipse at center, #fcf8ef, var(--paper) 70%);
 }
 .stage {
   width: min(100%, 1360px);
@@ -53,6 +52,9 @@ body {
 #book:not(.stf__parent) .sheet:first-child { display: flex; height: 100%; justify-content: center; }
 #book:not(.stf__parent) img { width: auto; max-width: 100%; object-fit: contain; }
 .sheet { background: white; }
+.reader, .sheet--off-book {
+  background: radial-gradient(ellipse at center, #fcf8ef, var(--paper) 70%) fixed;
+}
 .sheet img { display: block; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
 .controls {
   display: flex;

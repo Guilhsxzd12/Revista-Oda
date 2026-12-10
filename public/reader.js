@@ -119,6 +119,31 @@ flip.update();
 flip.getPage(0).setDensity('soft');
 flip.getPage(total - 1).setDensity('soft');
 
+// In a single-cover spread the library uses the cover for both faces of the
+// turn. Give the empty side its own surface so the outgoing page peels away.
+const pages = flip.getPageCollection();
+const getBottomPage = pages.getBottomPage.bind(pages);
+const emptySide = document.createElement('div');
+emptySide.className = 'sheet sheet--off-book';
+emptySide.style.display = 'none';
+emptySide.setAttribute('aria-hidden', 'true');
+const cover = flip.getPage(0);
+cover.getElement().parentElement.append(emptySide);
+const emptyPage = new cover.constructor(flip.getRender(), emptySide, 'soft');
+
+pages.getBottomPage = direction => {
+  const bottom = getBottomPage(direction);
+  if (flip.getOrientation() === 'landscape' && bottom === pages.getFlippingPage(direction)) {
+    return emptyPage;
+  }
+  return bottom;
+};
+
+flip.on('changeState', event => {
+  if (event.data === 'read') emptySide.style.display = 'none';
+});
+
+
 function syncFullscreen() {
   const active = document.fullscreenElement === reader || reader.classList.contains('expanded');
   fullscreen.querySelector('.fullscreen-label').textContent = active ? 'Salir de pantalla completa' : 'Pantalla completa';
