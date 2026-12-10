@@ -132,30 +132,48 @@ flip.update();
 flip.getPage(0).setDensity('soft');
 flip.getPage(total - 1).setDensity('soft');
 
-// In a single-cover spread the library uses the cover for both faces of the
-// turn. Give the empty side its own surface so the outgoing page peels away.
+// The final spread has no paper beneath the turning sheet. Use the engine's
+// exposed-area polygon to cut that part out of the outgoing page itself.
 const pages = flip.getPageCollection();
+const renderer = flip.getRender();
 const getBottomPage = pages.getBottomPage.bind(pages);
-const emptySide = document.createElement('div');
-emptySide.className = 'sheet sheet--off-book';
-emptySide.style.display = 'none';
-emptySide.setAttribute('aria-hidden', 'true');
 const cover = flip.getPage(0);
-cover.getElement().parentElement.append(emptySide);
-const emptyPage = new cover.constructor(flip.getRender(), emptySide, 'soft');
+const emptyPage = new cover.constructor(renderer, document.createElement('div'), 'soft');
+let outgoingCoverSide;
+
+emptyPage.draw = () => {
+  const bounds = renderer.getRect();
+  const left = parseFloat(outgoingCoverSide.style.left);
+  const edge = (value, extent) => value < 0.1 ? value - 1 : value > extent - 0.1 ? value + 1 : value;
+  const exposed = emptyPage.state.area.filter(Boolean).map(point => {
+    const { x, y } = renderer.convertToGlobal(point);
+    return edge(x - left, bounds.pageWidth) + 'px ' + edge(y - bounds.top, bounds.height) + 'px';
+  });
+  if (exposed.length < 3) return;
+  outgoingCoverSide.style.clipPath =
+    'polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ' +
+    exposed.join(', ') + ', ' + exposed[0] + ', 0 0)';
+};
 
 pages.getBottomPage = direction => {
   const bottom = getBottomPage(direction);
   if (flip.getOrientation() === 'landscape' && bottom === pages.getFlippingPage(direction)) {
+    const front = bottom === cover;
+    outgoingCoverSide = flip.getPage(front ? 1 : total - 2).getElement();
+    outgoingCoverSide.classList.add('sheet--outgoing');
+    book.classList.add('turning-cover');
     return emptyPage;
   }
   return bottom;
 };
 
 flip.on('changeState', event => {
-  if (event.data === 'read') emptySide.style.display = 'none';
+  if (event.data === 'read' && outgoingCoverSide) {
+    outgoingCoverSide.classList.remove('sheet--outgoing');
+    outgoingCoverSide = undefined;
+    book.classList.remove('turning-cover');
+  }
 });
-
 
 function syncFullscreen() {
   const active = document.fullscreenElement === reader || reader.classList.contains('expanded');
