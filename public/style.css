@@ -55,6 +55,8 @@ body {
 .reader, .sheet--off-book {
   background: radial-gradient(ellipse at center, #fcf8ef, var(--paper) 70%) fixed;
 }
+.sheet picture { display: block; width: 100%; height: 100%; }
+#book:not(.stf__parent) picture { display: flex; justify-content: center; }
 .sheet img { display: block; width: 100%; height: 100%; object-fit: fill; pointer-events: none; }
 .controls {
   display: flex;

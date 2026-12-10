@@ -16,15 +16,21 @@ let preparingTurn = false;
 for (let page = 2; page <= total; page++) {
   const sheet = document.createElement('div');
   sheet.className = 'sheet';
+  const picture = document.createElement('picture');
+  const source = document.createElement('source');
+  const filename = String(page).padStart(2, '0') + '.webp';
+  source.media = '(min-width: 772px)';
+  source.dataset.srcset = 'pages-hd/' + filename;
   const image = document.createElement('img');
-  image.dataset.src = 'pages/' + String(page).padStart(2, '0') + '.webp';
+  image.dataset.src = 'pages/' + filename;
   image.alt = 'Página ' + page + ' de la revista';
   image.width = 1390;
   image.height = 983;
   image.draggable = false;
   image.decoding = 'async';
   images.push(image);
-  sheet.append(image);
+  picture.append(source, image);
+  sheet.append(picture);
   book.append(sheet);
 }
 
@@ -56,9 +62,16 @@ function updateControls() {
 function preparePage(page) {
   const image = images[page - 1];
   if (!pendingImages.has(page)) {
-    if (!image.hasAttribute('src')) image.src = image.dataset.src;
+    const source = image.previousElementSibling;
+    if (!image.hasAttribute('src')) {
+      source.srcset = source.dataset.srcset;
+      image.src = image.dataset.src;
+    }
     pendingImages.set(page, image.decode().catch(error => {
-      if (image.dataset.src) image.removeAttribute('src');
+      if (image.dataset.src) {
+        source.removeAttribute('srcset');
+        image.removeAttribute('src');
+      }
       throw error;
     }).finally(() => pendingImages.delete(page)));
   }

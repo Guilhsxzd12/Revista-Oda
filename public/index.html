@@ -24,7 +24,12 @@
     </button>
     <div class="stage" aria-label="Revista de Oda Vinoteca" aria-describedby="reader-help">
       <div id="book">
-        <div class="sheet"><img src="pages/01.webp" alt="Portada de la revista de Oda Vinoteca" width="1390" height="983" draggable="false"></div>
+        <div class="sheet">
+          <picture>
+            <source media="(min-width: 772px)" srcset="pages-hd/01.webp">
+            <img src="pages/01.webp" alt="Portada de la revista de Oda Vinoteca" width="1390" height="983" draggable="false">
+          </picture>
+        </div>
       </div>
     </div>
     <nav class="controls" aria-label="Páginas de la revista" hidden>
